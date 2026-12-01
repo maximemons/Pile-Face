@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pile Ou Face</title>
+  <meta name="description" content="Pile ou face, dés, équipes et tirages au sort, au hasard et sans triche.">
+  <meta name="theme-color" content="#ECEFF5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1220" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pile Ou Face">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icônes réutilisées (navigation, historique) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-teams" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14.5 14.2A6 6 0 0 1 22 20"/></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 5l1.5-1V9M3.5 15.5a1.5 1.5 0 1 1 2.5 1.1L3.5 19H6.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="#piece" aria-label="Pile Ou Face, accueil">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>Pile Ou Face</span>
+    </a>
+    <button class="account-btn" id="settingsBtn" type="button" aria-haspopup="dialog">
+      <svg class="gear" aria-hidden="true"><use href="#i-gear"/></svg>
+      <span>Réglages</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= Pile ou face ================= -->
+    <section class="view" id="view-piece" aria-labelledby="t-piece">
+      <h1 id="t-piece">Pile ou face</h1>
+      <p class="lede">Touche la pièce pour la lancer.</p>
+
+      <button class="coin-stage" id="coinStage" type="button" aria-label="Lancer la pièce">
+        <span class="coin-jump" id="coinJump">
+          <span class="coin" id="coin">
+            <span class="coin-side pile"><span>Pile</span></span>
+            <span class="coin-side face"><span>Face</span></span>
+          </span>
+        </span>
+        <span class="coin-shadow" aria-hidden="true"></span>
+      </button>
+
+      <p class="verdict wait" id="coinVerdict" aria-live="polite">Prêt à lancer</p>
+
+      <div class="tally" aria-label="Série en cours">
+        <div class="pile"><b id="tallyPile">0</b><span>Pile</span></div>
+        <div class="face"><b id="tallyFace">0</b><span>Face</span></div>
+      </div>
+
+      <div class="row">
+        <button class="btn big" id="coinFlip" type="button" style="flex:1">Lancer la pièce</button>
+        <button class="btn ghost" id="coinReset" type="button">Remettre à zéro</button>
+      </div>
+    </section>
+
+    <!-- ================= Dés ================= -->
+    <section class="view" id="view-des" aria-labelledby="t-des">
+      <h1 id="t-des">Lancer de dés</h1>
+      <p class="lede">Autant de dés que tu veux, de 6 faces ou plus.</p>
+
+      <div class="panel">
+        <div class="row spread">
+          <span class="field-label" id="lblDiceCount">Nombre de dés</span>
+          <div class="stepper" role="group" aria-labelledby="lblDiceCount">
+            <button type="button" data-step="-1" data-target="diceCount" aria-label="Un dé de moins">−</button>
+            <output id="diceCount" aria-live="polite">2</output>
+            <button type="button" data-step="1" data-target="diceCount" aria-label="Un dé de plus">+</button>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <span class="field-label" id="lblFaces">Faces par dé</span>
+          <div class="chips" id="facesChips" role="group" aria-labelledby="lblFaces">
+            <button class="chip" type="button" data-faces="6">6</button>
+            <button class="chip" type="button" data-faces="8">8</button>
+            <button class="chip" type="button" data-faces="10">10</button>
+            <button class="chip" type="button" data-faces="12">12</button>
+            <button class="chip" type="button" data-faces="20">20</button>
+            <button class="chip" type="button" data-faces="100">100</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label for="facesCustom" class="muted">Autre nombre de faces</label>
+            <input type="number" id="facesCustom" min="6" max="1000" step="1" inputmode="numeric" placeholder="ex. 30" style="width:120px">
+          </div>
+        </div>
+      </div>
+
+      <div class="dice-tray" id="diceTray" aria-hidden="true"></div>
+      <div class="total" id="diceTotal" aria-live="polite"><span>Lance les dés pour voir le total</span></div>
+
+      <button class="btn big block" id="diceRoll" type="button">Lancer les dés</button>
+    </section>
+
+    <!-- ================= Équipes ================= -->
+    <section class="view" id="view-equipes" aria-labelledby="t-equipes">
+      <h1 id="t-equipes">Former des équipes</h1>
+      <p class="lede">Colle la liste des participants, choisis la taille des équipes, c’est mélangé.</p>
+
+      <div class="panel" data-people-slot></div>
+
+      <div class="panel">
+        <h2>Comment répartir</h2>
+        <div class="chips" role="group" aria-label="Mode de répartition">
+          <button class="chip" type="button" data-teams-by="size">Par taille d’équipe</button>
+          <button class="chip" type="button" data-teams-by="count">Par nombre d’équipes</button>
+        </div>
+        <div class="row spread" style="margin-top:14px">
+          <span class="field-label" id="lblTeamsValue">Personnes par équipe</span>
+          <div class="stepper" role="group" aria-labelledby="lblTeamsValue">
+            <button type="button" data-step="-1" data-target="teamsValue" aria-label="Moins">−</button>
+            <output id="teamsValue">2</output>
+            <button type="button" data-step="1" data-target="teamsValue" aria-label="Plus">+</button>
+          </div>
+        </div>
+        <p class="preview" id="teamsPreview"></p>
+      </div>
+
+      <button class="btn big block" id="teamsMake" type="button">Former les équipes</button>
+
+      <div id="teamsResult" aria-live="polite" style="margin-top:20px"></div>
+    </section>
+
+    <!-- ================= Tirage dans l'ordre ================= -->
+    <section class="view" id="view-tirage" aria-labelledby="t-tirage">
+      <h1 id="t-tirage">Tirage au sort</h1>
+      <p class="lede">Une personne après l’autre, ou tout l’ordre d’un coup.</p>
+
+      <div class="panel" data-people-slot></div>
+
+      <div class="panel">
+        <label class="switch">
+          <span>
+            <strong>Retirer la personne tirée</strong><br>
+            <span class="muted" id="removeHint">Chacun ne sort qu’une fois.</span>
+          </span>
+          <input type="checkbox" id="removeDrawn" checked>
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="spotlight" id="spotlight" aria-live="polite">
+        <div><span class="hint">Personne n’a encore été tiré</span></div>
+      </div>
+
+      <div class="row">
+        <button class="btn big" id="drawNext" type="button" style="flex:1">Tirer une personne</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" id="drawAll" type="button" style="flex:1">Tout l’ordre d’un coup</button>
+        <button class="btn ghost" id="drawReset" type="button">Recommencer</button>
+      </div>
+
+      <div class="panel" id="drawPanel" style="margin-top:20px" hidden>
+        <div class="row spread">
+          <h2 style="margin:0">Ordre de passage</h2>
+          <button class="btn small ghost" id="drawCopy" type="button">Copier</button>
+        </div>
+        <ol class="order" id="drawOrder"></ol>
+        <div id="remainingWrap" hidden>
+          <p class="muted" style="margin:14px 0 0" id="remainingLabel"></p>
+          <div class="remaining" id="remaining"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Historique ================= -->
+    <section class="view" id="view-historique" aria-labelledby="t-hist">
+      <h1 id="t-hist">Historique</h1>
+      <p class="lede" id="histLede">Tes derniers tirages. Ils sont effacés au bout de 90 jours.</p>
+
+      <div class="chips" id="histFilters" role="group" aria-label="Filtrer l’historique" style="margin-bottom:12px">
+        <button class="chip" type="button" data-hist="" aria-pressed="true">Tout</button>
+        <button class="chip" type="button" data-hist="coin">Pièce</button>
+        <button class="chip" type="button" data-hist="dice">Dés</button>
+        <button class="chip" type="button" data-hist="teams">Équipes</button>
+        <button class="chip" type="button" data-hist="order">Tirages</button>
+      </div>
+
+      <div class="panel">
+        <ul class="history" id="historyList"></ul>
+      </div>
+      <button class="btn danger block" id="histClear" type="button">Effacer l’historique</button>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#piece"><svg aria-hidden="true"><use href="#i-coin"/></svg>Pièce</a></li>
+      <li><a href="#des"><svg aria-hidden="true"><use href="#i-dice"/></svg>Dés</a></li>
+      <li><a href="#equipes"><svg aria-hidden="true"><use href="#i-teams"/></svg>Équipes</a></li>
+      <li><a href="#tirage"><svg aria-hidden="true"><use href="#i-order"/></svg>Tirage</a></li>
+      <li><a href="#historique"><svg aria-hidden="true"><use href="#i-history"/></svg>Historique</a></li>
+    </ul>
+  </nav>
+
+  <!-- Éditeur de liste, inséré dans Équipes et dans Tirage (même liste partagée) -->
+  <template id="peopleTpl">
+    <div class="people-editor">
+      <div class="row spread">
+        <label class="field-label" data-people-label style="margin:0">Participants</label>
+        <span class="count" data-people-count>0 personne</span>
+      </div>
+      <div class="row">
+        <select data-list-select aria-label="Liste enregistrée">
+          <option value="">Nouvelle liste</option>
+        </select>
+        <button class="btn small ghost" type="button" data-list-save>Enregistrer</button>
+        <button class="btn small ghost" type="button" data-list-delete hidden>Supprimer</button>
+      </div>
+      <textarea data-people-input placeholder="Un prénom par ligne, ou séparés par des virgules&#10;Alex&#10;Léa&#10;Sam" spellcheck="false" autocomplete="off"></textarea>
+      <p class="muted" style="margin:6px 0 0">Les doublons sont ignorés.</p>
+    </div>
+  </template>
+
+  <!-- Réglages -->
+  <dialog id="settingsDialog" aria-labelledby="setTitle">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+      <h2 id="setTitle">Réglages</h2>
+
+      <section>
+        <p class="muted">Tes listes et ton historique restent dans ce navigateur. Rien n’est envoyé sur Internet.</p>
+      </section>
+
+      <section>
+        <label class="switch" style="margin-bottom:14px">
+          <span>Garder l’historique des tirages</span>
+          <input type="checkbox" id="prefHistory">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch">
+          <span>Son et vibration</span>
+          <input type="checkbox" id="prefSound">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section>
+        <p class="muted" style="margin-top:0">Supprime les listes, l’historique et les réglages gardés sur cet appareil.</p>
+        <button class="btn danger small" id="wipeLocal" type="button">Effacer les données de cet appareil</button>
+      </section>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
